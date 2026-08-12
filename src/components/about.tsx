@@ -1,9 +1,38 @@
 import { motion } from "motion/react";
-import { FiBriefcase, FiDownload } from "react-icons/fi";
+import {
+  FiBriefcase,
+  FiDownload,
+} from "react-icons/fi";
 
 import portfolio from "../data.json";
 
+import { useLanguage } from "../languageContext";
+import { translations } from "../translations";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const fadeUp = {
+  initial: {
+    opacity: 0,
+    y: 40,
+  },
+
+  whileInView: {
+    opacity: 1,
+    y: 0,
+  },
+
+  viewport: {
+    once: true,
+    amount: 0.45,
+    margin: "0px 0px -80px 0px",
+  },
+};
+
 export default function AboutSection() {
+  const { language } = useLanguage();
+  const t = translations[language];
+
   return (
     <section
       id="about"
@@ -11,43 +40,33 @@ export default function AboutSection() {
     >
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:px-8 md:py-28 lg:grid-cols-[1fr_260px]">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{
-            once: true,
-            amount: 0.45,
-            margin: "0px 0px -80px 0px",
-          }}
+          {...fadeUp}
           transition={{
             duration: 1,
-            ease: [0.22, 1, 0.36, 1],
+            ease: EASE,
           }}
         >
           <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">
-            About me
+            {t.about.title}
           </h2>
 
           <div className="mt-6 space-y-4 text-justify leading-8 text-muted">
-            {portfolio.about.split("\n\n").map((paragraph, index) => (
-              <p key={index}>
-                {paragraph}
-              </p>
-            ))}
+            {portfolio.about[language]
+              .split("\n\n")
+              .map((paragraph, index) => (
+                <p key={index}>
+                  {paragraph}
+                </p>
+              ))}
           </div>
         </motion.div>
 
         <motion.aside
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{
-            once: true,
-            amount: 0.45,
-            margin: "0px 0px -80px 0px",
-          }}
+          {...fadeUp}
           transition={{
             duration: 1,
             delay: 0.2,
-            ease: [0.22, 1, 0.36, 1],
+            ease: EASE,
           }}
           className="flex flex-col items-center p-6"
         >
@@ -63,7 +82,7 @@ export default function AboutSection() {
             </p>
 
             <p className="text-sm text-muted">
-              Software Engineer
+              {t.about.role}
             </p>
           </div>
 
@@ -76,7 +95,7 @@ export default function AboutSection() {
 
             <div>
               <p className="text-xs text-muted">
-                Currently working at
+                {t.about.workingAt}
               </p>
 
               <p className="text-sm font-medium">
@@ -91,7 +110,7 @@ export default function AboutSection() {
             className="mt-6 flex w-full items-center justify-center gap-2 rounded-md border border-border px-4 py-2.5 text-sm font-medium transition hover:bg-primary"
           >
             <FiDownload size={17} />
-            Download CV
+            {t.about.downloadCv}
           </a>
         </motion.aside>
       </div>

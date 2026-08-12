@@ -1,68 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import "tailwindcss";
 
+:root {
+  --background: #09090b;
+  --surface: #111113;
+  --surface-hover: #18181b;
 
-@layer base{
-  html{
-    @apply overflow-auto;
-    @apply font-Outfit;
-    @apply text-white;
-    @apply h-screen;
+  --foreground: #fafafa;
+  --muted: #a1a1aa;
+
+  --primary: #3b82f6;
+  --primary-rgb: 59 130 246;
+  --primary-hover: #60a5fa;
+
+  --border: #27272a;
+
+  --glow: #2563eb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-border: var(--border);
+  --color-glow: var(--glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  body{
-    @apply bg-dark;
-    @apply min-h-full;
-    @apply overflow-auto;
-  }
+} 
 
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Space Grotesk", sans-serif;
 }
-
-.gradient-blob{
-  @apply absolute;
-  @apply w-96;
-  @apply h-48;
-  @apply bg-gradient-to-tr;
-  @apply from-emerald-400;
-  @apply via-accent;
-  @apply to-primary;
-  @apply opacity-30;
-  @apply blur-3xl;
-}
-
-.link{
-  @apply hover:text-accent;
-}
-
-.btn{
-  @apply p-1;
-  @apply rounded-md;
-  @apply text-center;
-  @apply max-w-full;
-  @apply flex;
-  @apply items-center;
-  @apply hover:bg-accent;
-  @apply border;
-  @apply border-transparent;
-}
-
-.btn-primary{
-  @apply btn;
-  @apply bg-primary;
-}
-
-.btn-secondary{
-  @apply btn;
-  @apply border-accent/30;
-}
-
-.placeholder::after{
-  content: "......";
-  visibility: hidden;
-}
-
-#projects::-webkit-scrollbar{
-  visibility: hidden;
-}
-

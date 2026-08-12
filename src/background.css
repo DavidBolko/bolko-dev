@@ -1,0 +1,42 @@
+.hero-grid {
+        background-image:
+                linear-gradient(to right,
+                        rgb(255 255 255 / 8%) 1px,
+                        transparent 1px),
+                linear-gradient(to bottom,
+                        rgb(255 255 255 / 6%) 1px,
+                        transparent 1px);
+
+        background-size: 120px 120px;
+
+        mask-image: radial-gradient(circle at center,
+                        black,
+                        transparent 80%);
+}
+
+.hero-icon-grid {
+        display: grid;
+
+        grid-template-columns: repeat(auto-fill, 120px);
+        grid-auto-rows: 120px;
+
+        mask-image: radial-gradient(circle at center,
+                        black,
+                        transparent 80%);
+}
+
+.hero-tech-icon {
+        transition:
+                opacity 800ms ease,
+                transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-tech-icon--visible {
+        opacity: 1;
+        transform: scale(1);
+}
+
+.hero-tech-icon--hidden {
+        opacity: 0;
+        transform: scale(0.97);
+}

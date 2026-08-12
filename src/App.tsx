@@ -1,14 +1,15 @@
-import Navbar from "./components/Navbar";
-import Projects from "./Projects";
-import LandingBanner from "./LandingBanner";
+import AboutSection from "./components/about";
+import HeroComponent from "./components/hero";
+import { Navbar } from "./components/navbar";
 
 function App() {
   return (
     <>
       <Navbar />
+
       <main>
-        <LandingBanner/>
-        <Projects/>
+        <HeroComponent />
+        <AboutSection />
       </main>
     </>
   );

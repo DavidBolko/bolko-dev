@@ -1,126 +1,81 @@
-import { useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
-
 import { useLanguage } from "../languageContext";
 import { translations } from "../translations";
 
+const languages = ["sk", "en"] as const;
+const sections = ["home", "about", "projects", "contact"] as const;
+
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-
   const { language, setLanguage } = useLanguage();
-  const t = translations[language];
+  const t = translations[language].nav;
+  const [active, setActive] = useState<(typeof sections)[number]>("home");
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const header = useRef<HTMLElement>(null);
 
-  const links = [
-    { label: t.nav.home, href: "#home" },
-    { label: t.nav.about, href: "#about" },
-    { label: t.nav.projects, href: "#projects" },
-    { label: t.nav.contact, href: "#contact" },
-  ];
+  useEffect(() => {
+    const targets = sections.map((id) => document.getElementById(id)!);
+    function update() {
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const index = targets.findLastIndex((el) => el.getBoundingClientRect().top <= window.innerHeight * 0.4);
+      setActive(bottom ? "contact" : sections[index] ?? "home");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: Event) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 backdrop-blur-2xl">
-      <nav className="px-4">
-        <div className="flex h-16 items-center justify-between">
-          <a
-            href="#home"
-            className="text-2xl font-semibold tracking-tight transition-colors hover:text-primary"
-          >
-            bolko<span className="text-primary">.dev</span>
-          </a>
-
-          <div className="hidden items-center gap-8 md:flex">
-            {links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-muted transition-colors hover:text-foreground"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <div className="flex items-center rounded-md border border-border p-1 text-xs">
-              <button
-                onClick={() => setLanguage("sk")}
-                className={`rounded px-2 py-1 transition ${
-                  language === "sk"
-                    ? "bg-primary text-white"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                SK
-              </button>
-
-              <button
-                onClick={() => setLanguage("en")}
-                className={`rounded px-2 py-1 transition ${
-                  language === "en"
-                    ? "bg-primary text-white"
-                    : "text-muted hover:text-foreground"
-                }`}
-              >
-                EN
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            className="flex size-9 items-center justify-center rounded-md text-muted transition hover:bg-surface-hover hover:text-foreground md:hidden"
-            aria-label="Toggle navigation"
-          >
-            {open ? <FiX size={20} /> : <FiMenu size={20} />}
-          </button>
+    <header className="site-header" ref={header} onKeyDown={(event) => {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }}>
+      <div className="page-width header-layout">
+        <a className="wordmark" href="#home" aria-label="bolko.dev" onClick={() => setOpen(false)}>
+          bolko<span>.dev</span>
+        </a>
+        <button className="menu-toggle" type="button" ref={toggle} aria-label={t.label}
+          aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
+          {open ? <FiX /> : <FiMenu />}
+        </button>
+        <nav id="navigation" className="site-nav" aria-label={t.label} data-open={open}>
+          {sections.map((id) => (
+            <a key={id} href={"#" + id} aria-current={active === id ? "location" : undefined}
+              onClick={() => setOpen(false)}>
+              {t[id]}
+            </a>
+          ))}
+        </nav>
+        <div className="language-switch" role="group" aria-label={t.language}>
+          {languages.map((option) => (
+            <button key={option} type="button" lang={option}
+              aria-label={option === "sk" ? "Slovenčina" : "English"}
+              aria-pressed={language === option} onClick={() => setLanguage(option)}>
+              {option.toUpperCase()}
+            </button>
+          ))}
         </div>
-
-        {open && (
-          <div className="border-t border-border py-3 md:hidden">
-            <div className="flex flex-col gap-1">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm text-muted transition hover:bg-surface hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ))}
-
-              <div className="mt-2 flex gap-2 border-t border-border px-3 pt-3">
-                <button
-                  onClick={() => {
-                    setLanguage("sk");
-                    setOpen(false);
-                  }}
-                  className={`rounded-md px-3 py-1.5 text-xs ${
-                    language === "sk"
-                      ? "bg-primary text-white"
-                      : "border border-border text-muted"
-                  }`}
-                >
-                  SK
-                </button>
-
-                <button
-                  onClick={() => {
-                    setLanguage("en");
-                    setOpen(false);
-                  }}
-                  className={`rounded-md px-3 py-1.5 text-xs ${
-                    language === "en"
-                      ? "bg-primary text-white"
-                      : "border border-border text-muted"
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </nav>
+      </div>
     </header>
   );
 }

@@ -1,37 +1,10 @@
 {
   "about": {
-    "sk": "Som absolvent Strednej priemyselnej školy informačných technológií v odbore elektrotechnika so zameraním na priemyselnú informatiku. V súčasnosti študujem program Informatika a riadenie na Žilinskej univerzite v Žiline, kde sa špecializujem na informačné technológie, programovanie a vývoj webových aplikácií.\n\nMám skúsenosti s programovaním v jazykoch ako C++, Java a TypeScript. Venujem sa vývoju softvéru a návrhu informačných systémov, pričom sa zameriavam najmä na databázové systémy, webové technológie a aplikácie pre zjednodušenie každodenných procesov. Počas strednej školy som získal základy z elektrotechniky a automatizácie pomocou informačných technológií, vrátane práce s riadiacimi systémami, programovania mikrokontrolérov a využívania nástrojov ako OrCAD či LabVIEW. Aj keď mi tieto skúsenosti poskytli širší technický rozhľad, moje hlavné smerovanie je dnes jednoznačne v oblasti IT a softvérového inžinierstva.\n\nSom zodpovedný, cieľavedomý a flexibilný človek, ktorý rád pracuje v tíme, no dokáže sa spoľahnúť aj na vlastnú samostatnosť. Mojím cieľom je tvoriť užitočné aplikácie, ktoré ľuďom zjednodušia život. Verím, že informatika má obrovský potenciál meniť svet k lepšiemu a že pár správnych ľudí dokáže ovplyvniť životy stovkám či tisícom ďalších.",
-
-    "en": "I graduated from the Secondary School of Information Technologies, where I studied electrical engineering with a focus on industrial informatics. I currently study Informatics and Management at the University of Žilina, focusing on information technologies, programming and web application development.\n\nI have experience with programming languages such as C++, Java and TypeScript. I focus on software development and information system design, particularly database systems, web technologies and applications that simplify everyday processes. During secondary school, I also gained a foundation in electrical engineering and IT-based automation, including control systems, microcontroller programming and tools such as OrCAD and LabVIEW. While these experiences gave me a broader technical perspective, my main focus today is clearly software engineering and information technology.\n\nI am a responsible, goal-oriented and flexible person who enjoys working as part of a team while also being comfortable working independently. My goal is to build useful applications that make people's lives easier. I believe information technology has enormous potential to change the world for the better and that a small group of the right people can positively impact hundreds or even thousands of others."
+    "sk": "Na Žilinskej univerzite študujem informatiku a riadenie so zameraním na vývoj webových aplikácií. Predtým som študoval elektrotechniku so zameraním na priemyselnú informatiku.\n\nProgramujem v TypeScripte, Jave a C++. Zaujíma ma vývoj webových aplikácií, databázy a návrh informačných systémov.",
+    "en": "I study Informatics and Management at the University of Žilina, with a focus on web application development. Before university, I studied electrical engineering with a focus on industrial informatics.\n\nI work with TypeScript, Java and C++. My interests include web development, databases and information system design."
   },
-
   "company": "Siemens Healthineers",
-
   "projects": [
-    {
-      "name": "Popshelf",
-      "img": "placeholder",
-      "desc": {
-        "sk": "Android aplikácia na správu a organizovanie mediálneho obsahu.",
-        "en": "Android shelf manager for organizing media content."
-      },
-      "demo": "#",
-      "source": "https://github.com/DavidBolko/popshelf",
-      "tech": ["Kotlin", "Android"]
-    },
-
-    {
-      "name": "8BitCoffee",
-      "img": "8bit.png",
-      "desc": {
-        "sk": "Školský projekt webovej stránky fiktívnej kaviarne.",
-        "en": "School project featuring a website for an imaginary coffee shop."
-      },
-      "demo": "https://davidbolko.github.io/8bitcoffee/",
-      "source": "#",
-      "tech": ["HTML", "CSS", "JavaScript"]
-    },
-
     {
       "name": "Twilight Network",
       "img": "twilight.png",
@@ -41,21 +14,28 @@
       },
       "demo": "https://twilight.bolkodev.ipv64.de",
       "source": "https://github.com/DavidBolko/twilight-network",
-      "tech": ["React", "TypeScript", ".NET"]
+      "tech": [
+        "React",
+        "TypeScript",
+        ".NET"
+      ],
+      "type": "fullstack"
     },
-
     {
-      "name": "Uncrashable",
-      "img": "placeholder",
+      "name": "Popshelf",
+      "img": null,
       "desc": {
-        "sk": "Java hra, v ktorej hráč riadi auto a snaží sa vyhnúť kolíziám.",
-        "en": "Java driving game focused on avoiding collisions with other cars."
+        "sk": "Android aplikácia na správu a organizovanie mediálneho obsahu.",
+        "en": "Android shelf manager for organizing media content."
       },
-      "demo": "#",
-      "source": "https://github.com/DavidBolko/Uncrashable",
-      "tech": ["Java"]
+      "demo": null,
+      "source": "https://github.com/DavidBolko/popshelf",
+      "tech": [
+        "Kotlin",
+        "Android"
+      ],
+      "type": "android"
     },
-
     {
       "name": "Starblaze",
       "img": "starblaze.png",
@@ -63,9 +43,42 @@
         "sk": "Java arkádová hra vytvorená ako samostatný desktopový projekt.",
         "en": "Java arcade game built as a standalone desktop project."
       },
-      "demo": "/Starblaze.zip",
+      "demo": "/projects/Starblaze.zip",
+      "source": null,
+      "tech": [
+        "Java"
+      ],
+      "type": "game"
+    },
+    {
+      "name": "8BitCoffee",
+      "img": "8bit.png",
+      "desc": {
+        "sk": "Školský projekt webovej stránky fiktívnej kaviarne.",
+        "en": "School project featuring a website for an imaginary coffee shop."
+      },
+      "demo": "https://davidbolko.github.io/8bitcoffee/",
+      "source": null,
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "type": "website"
+    },
+    {
+      "name": "Uncrashable",
+      "img": null,
+      "desc": {
+        "sk": "Java hra, v ktorej hráč riadi auto a snaží sa vyhnúť kolíziám.",
+        "en": "Java driving game focused on avoiding collisions with other cars."
+      },
+      "demo": null,
       "source": "https://github.com/DavidBolko/Uncrashable",
-      "tech": ["Java"]
+      "tech": [
+        "Java"
+      ],
+      "type": "game"
     }
   ]
 }

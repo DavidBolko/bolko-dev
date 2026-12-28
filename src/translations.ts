@@ -1,85 +1,60 @@
 export const translations = {
   sk: {
     nav: {
-      home: "Domov",
+      label: "Hlavná navigácia",
+      language: "Jazyk",
+      home: "Úvod",
       about: "O mne",
       projects: "Projekty",
       contact: "Kontakt",
+      backToTop: "Späť hore",
     },
-
     hero: {
-      role: "Softvérový inžinier · Žilina, Slovensko",
-      description:
-        "Tvorím moderné webové aplikácie s dôrazom na jednoduchosť, funkčnosť a kvalitné technické riešenie.",
+      role: "Softvérový inžinier v Žiline",
+      description: "Vyvíjam webové aplikácie a venujem sa návrhu informačných systémov.",
       projects: "Pozrieť projekty",
-      about: "O mne",
-      scroll: "Scroll",
     },
-
     about: {
       title: "O mne",
-      role: "Softvérový inžinier",
-      workingAt: "Aktuálne pracujem v",
+      workingAt: "Pracujem v",
       downloadCv: "Stiahnuť CV",
     },
-
     projects: {
-      eyebrow: "Vybrané práce",
-      title: "Projekty",
-      noPreview: "Náhľad nie je dostupný",
-      openProject: "Otvoriť projekt",
-      download: "Stiahnuť",
+      title: "Vybrané projekty",
+      preview: "Snímka obrazovky z projektu",
+      openProject: "Otvoriť demo",
+      download: "Stiahnuť hru",
       source: "Zdrojový kód",
-    },
-
-    footer: {
-      eyebrow: "Kontakt",
-      title: "Poďme niečo vytvoriť.",
-      description:
-        "Som otvorený zaujímavým projektom, spoluprácam a novým príležitostiam.",
-      email: "Napísať email",
+      close: "Zavrieť náhľad",
     },
   },
-
   en: {
     nav: {
+      label: "Main navigation",
+      language: "Language",
       home: "Home",
       about: "About",
       projects: "Projects",
       contact: "Contact",
+      backToTop: "Back to top",
     },
-
     hero: {
-      role: "Software Engineer · Žilina, Slovakia",
-      description:
-        "I build modern web applications with a focus on clean interfaces, thoughtful interactions and solid engineering.",
-      projects: "Explore my work",
-      about: "About me",
-      scroll: "Scroll",
+      role: "Software engineer in Žilina, Slovakia",
+      description: "I build web applications and design information systems.",
+      projects: "View projects",
     },
-
     about: {
       title: "About me",
-      role: "Software Engineer",
-      workingAt: "Currently working at",
+      workingAt: "I work at",
       downloadCv: "Download CV",
     },
-
     projects: {
-      eyebrow: "Selected work",
-      title: "Projects",
-      noPreview: "No preview available",
-      openProject: "Open project",
-      download: "Download",
-      source: "Source",
-    },
-
-    footer: {
-      eyebrow: "Get in touch",
-      title: "Let's build something.",
-      description:
-        "Open to interesting projects, collaborations and new opportunities.",
-      email: "Email me",
+      title: "Selected projects",
+      preview: "Screenshot from the project",
+      openProject: "Open demo",
+      download: "Download game",
+      source: "Source code",
+      close: "Close preview",
     },
   },
 } as const;

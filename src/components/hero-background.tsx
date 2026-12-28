@@ -1,6 +1,6 @@
 import "../background.css";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { FaReact, FaJava, FaAngular, FaDocker, FaNodeJs, FaVuejs } from "react-icons/fa";
 import {
   SiTypescript,
@@ -45,114 +45,117 @@ const TECHNOLOGIES = [
 ];
 
 const POSITIONS = [
-  "col-start-3 row-start-2",
-  "col-start-5 row-start-2",
-  "col-start-7 row-start-2",
-  "col-start-4 row-start-4",
-  "col-start-6 row-start-4",
-  "col-start-8 row-start-4",
-  "col-start-3 row-start-6",
-  "col-start-5 row-start-6",
-  "col-start-7 row-start-6",
-  "col-start-4 row-start-7",
-  "col-start-6 row-start-7",
-  "col-start-8 row-start-7",
+  ["col-start-3 row-start-2", "col-start-2 row-start-2"],
+  ["col-start-5 row-start-2", "col-start-5 row-start-3"],
+  ["col-start-2 row-start-4", "col-start-3 row-start-4"],
+  ["col-start-4 row-start-3", "col-start-4 row-start-4"],
+  ["col-start-5 row-start-5", "col-start-3 row-start-5"],
 ];
 
-const VISIBLE_COUNT = 5;
-const HOLD_DURATION_MS = 1000;
-const FADE_DURATION_MS = 800;
+const FADE_MS = 800;
+const HOLD_MS = 1300;
 
-function shuffle<T>(array: T[]) {
-  return [...array].sort(() => Math.random() - 0.5);
+// Map a four-by-four set of cells around the copy in either phone orientation.
+function freeCell(occupied: number[], random: number, replacing?: number) {
+  const remaining = occupied.filter((cell) => cell !== replacing);
+  const upper = remaining.filter((cell) => cell < 8).length;
+  const lower = remaining.length - upper;
+  const available = Array.from({ length: 16 }, (_, i) => i).filter(
+    (i) => !occupied.includes(i) && (i < 8 ? upper : lower) < 3,
+  );
+  return available[Math.floor(random * available.length)];
+}
+
+function mobilePosition(cell: number) {
+  const row = Math.floor(cell / 4);
+  return {
+    "--cell-column": cell % 4,
+    "--cell-row": row,
+    "--portrait-row": [2, 3, 8, 9][row],
+  } as CSSProperties;
 }
 
 export default function HeroBackground() {
-  const [visibleIcons, setVisibleIcons] = useState(() => {
-    const shuffledTechnologies = shuffle(TECHNOLOGIES);
-    const shuffledPositions = shuffle(POSITIONS);
-
-    return shuffledTechnologies.slice(0, VISIBLE_COUNT).map((technology, index) => ({
-      ...technology,
-      position: shuffledPositions[index],
-    }));
+  const [slots, setSlots] = useState(() => {
+    const occupied: number[] = [];
+    return POSITIONS.map((_, iconIndex) => {
+      const cell = freeCell(occupied, Math.random());
+      occupied.push(cell);
+      return { iconIndex, positionIndex: 0, cell };
+    });
   });
-
   const [fadingSlot, setFadingSlot] = useState<number | null>(null);
-  const deck = useRef<typeof TECHNOLOGIES>([]);
 
   useEffect(() => {
-    let cancelled = false;
-    let holdTimeoutId: ReturnType<typeof setTimeout>;
-    let fadeTimeoutId: ReturnType<typeof setTimeout>;
-    let frameId: number;
+    const animationPreference = window.matchMedia(
+      "(prefers-reduced-motion: no-preference)",
+    );
+    let nextSlot = 0;
+    let nextIcon = POSITIONS.length;
+    let timer: ReturnType<typeof setTimeout>;
+    let frame: number;
 
-    const runCycle = () => {
-      holdTimeoutId = setTimeout(() => {
-        if (cancelled) return;
+    function queueSwap() {
+      timer = setTimeout(() => {
+        setFadingSlot(nextSlot);
 
-        const slotIndex = Math.floor(Math.random() * VISIBLE_COUNT);
-        setFadingSlot(slotIndex);
-
-        fadeTimeoutId = setTimeout(() => {
-          if (cancelled) return;
-
-          setVisibleIcons((current) => {
-            if (deck.current.length === 0) {
-              const visibleLabels = new Set(current.map((item) => item.label));
-              deck.current = shuffle(TECHNOLOGIES.filter((technology) => !visibleLabels.has(technology.label)));
-            }
-
-            const nextTechnology = deck.current.shift();
-            if (!nextTechnology) return current;
-
-            const usedPositions = current.filter((_, index) => index !== slotIndex).map((item) => item.position);
-            const availablePositions = POSITIONS.filter(
-              (position) => !usedPositions.includes(position) && position !== current[slotIndex].position,
+        timer = setTimeout(() => {
+          const slotToReplace = nextSlot;
+          const iconIndex = nextIcon;
+          const random = Math.random();
+          setSlots((current) => {
+            const cell = freeCell(current.map((slot) => slot.cell), random, current[slotToReplace].cell);
+            return current.map((slot, index) =>
+              index === slotToReplace
+                ? { iconIndex, positionIndex: 1 - slot.positionIndex, cell }
+                : slot,
             );
-            const newPosition = availablePositions[Math.floor(Math.random() * availablePositions.length)];
-
-            const next = [...current];
-            next[slotIndex] = { ...nextTechnology, position: newPosition };
-            return next;
           });
 
-          frameId = requestAnimationFrame(() => {
-            if (cancelled) return;
-            setFadingSlot(null);
-            runCycle();
-          });
-        }, FADE_DURATION_MS);
-      }, HOLD_DURATION_MS);
-    };
+          nextSlot = (nextSlot + 1) % POSITIONS.length;
+          nextIcon = (nextIcon + 1) % TECHNOLOGIES.length;
+          frame = requestAnimationFrame(() => setFadingSlot(null));
+          queueSwap();
+        }, FADE_MS);
+      }, HOLD_MS);
+    }
 
-    runCycle();
+    function syncAnimation() {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      setFadingSlot(null);
+      if (animationPreference.matches) queueSwap();
+    }
+
+    syncAnimation();
+    animationPreference.addEventListener("change", syncAnimation);
 
     return () => {
-      cancelled = true;
-      clearTimeout(holdTimeoutId);
-      clearTimeout(fadeTimeoutId);
-      cancelAnimationFrame(frameId);
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      animationPreference.removeEventListener("change", syncAnimation);
     };
   }, []);
 
   return (
-    <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[65%] lg:block">
-      <div className="hero-grid absolute inset-0" />
+    <div className="hero-tech" aria-hidden="true">
+      <div className="hero-grid" />
+      <div className="hero-icon-grid">
+        {slots.map(({ iconIndex, positionIndex, cell }, index) => {
+          const { icon: Icon, label } = TECHNOLOGIES[iconIndex];
+          const visibility = fadingSlot === index ? "hidden" : "visible";
 
-      <div className="hero-icon-grid absolute inset-0">
-        {visibleIcons.map(({ icon: Icon, label, position }, index) => (
-          <div key={`${label}-${position}`} className={`${position} flex items-center justify-center`}>
+          return (
             <div
-              className={`hero-tech-icon flex flex-col items-center gap-2 text-center text-muted ${
-                fadingSlot === index ? "hero-tech-icon--hidden" : "hero-tech-icon--visible"
-              }`}
+              key={index}
+              style={mobilePosition(cell)}
+              className={`${POSITIONS[index][positionIndex]} hero-tech-icon hero-tech-icon--${visibility} flex flex-col items-center justify-center gap-2`}
             >
-              <Icon size={48} />
-              <span className="text-xs text-muted/40">{label}</span>
+              <Icon size={34} />
+              <span className="text-xs">{label}</span>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

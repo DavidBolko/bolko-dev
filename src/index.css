@@ -339,7 +339,7 @@ h2 {
 }
 
 .scene-fullstack {
-  background: url("/projects/dusk.svg") center / cover;
+  background: url("./assets/dusk.svg?inline") center / cover;
 }
 
 .scene-android-poster {
